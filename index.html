@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>風格提示詞庫 Style Prompt Library</title>
-<meta name="description" content="UI/UX 設計師的視覺風格與 AI 生圖提示詞庫：13 種風格，含色票、字體搭配、關鍵元素、可直接複製的英文 prompt 與 negative prompt。">
+<meta name="description" content="UI/UX 設計師的視覺風格與 AI 生圖提示詞庫：15 種風格，含色票、字體搭配、關鍵元素、可直接複製的英文 prompt 與 negative prompt。">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@800&family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat+Brush&family=Chakra+Petch:ital,wght@1,700&family=DM+Serif+Display&family=Fraunces:ital,wght@1,600&family=Ubuntu:wght@400;500;700&family=Inter+Tight:wght@500;700&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@800&family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat+Brush&family=Chakra+Petch:ital,wght@1,700&family=DM+Serif+Display&family=Fraunces:ital,wght@1,600&family=Ubuntu:wght@400;500;700&family=Inter+Tight:wght@500;700&family=IBM+Plex+Mono&family=Inter:wght@900&family=Libre+Caslon+Text&family=Martian+Mono&family=Nunito:wght@800&display=swap">
 <style>
 :root{
   --bg:#FAF8F5; --surface:#FFFFFF; --surface-2:#F4F1F8; --text:#1B1726; --muted:#565063;
@@ -141,12 +141,14 @@ footer.site{padding:32px 0 48px;color:var(--muted);font-size:.875rem}
       <li>花紋拼接要同底同色才會融合</li>
       <li>裝置展示的背景與光色要取自產品自己的色票：淺色 UI 配明亮攝影棚，不要硬套暗色霓虹</li>
       <li>文案要給左側 40–45% 的空白，所有人頭放在上方 70%，裁成 4.4:1 時才不會切到臉</li>
+      <li>3D 場景的天空色不要同時當補光：整個畫面會被洗白，左右兩區糊成同一色</li>
+      <li>被說「不夠有質感」時不要只換色：要加圓角、拉開色差、每種物件給自己的材質</li>
     </ol>
   </section>
 </main>
 
 <footer class="site">
-  <div class="wrap">最後更新：<time datetime="2026-10-27">2026-10-27</time>　·　範例圖皆為 AI 生成，卡面留白、不含任何商標。</div>
+  <div class="wrap">最後更新：<time datetime="2026-12-18">2026-12-18</time>　·　範例圖皆為 AI 生成，卡面留白、不含任何商標。</div>
 </footer>
 <div class="sr" id="live" aria-live="polite"></div>
 
@@ -424,6 +426,73 @@ function swCubes(){
   return svg("Dark Neon Cube Field 深色霓虹方塊陣列示意：深紫黑底上俯視的深色金屬方塊，左側藍紫、右側紅橘邊緣光，中央透明六角玻璃包著粉紫橘虹彩光球，左側白色大標題、等寬字內文、紅色漸層與深色按鈕",s,defs);
 }
 
+function swPaper(){
+  var W="#FFFBF3";
+  var defs='<filter id="pd-sh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>';
+  function house(x,y,wall,roof){
+    return '<ellipse cx="'+(x+22)+'" cy="'+(y+44)+'" rx="30" ry="6" fill="#3B2A24" opacity=".16" filter="url(#pd-sh)"/>'+
+      '<rect x="'+x+'" y="'+(y+14)+'" width="44" height="30" rx="6" fill="'+wall+'" stroke="'+W+'" stroke-width="3" paint-order="stroke"/>'+
+      '<path d="M'+(x-6)+','+(y+17)+' Q'+(x+22)+','+(y-16)+' '+(x+50)+','+(y+17)+' Z" fill="'+roof+'" stroke="'+W+'" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>'+
+      '<rect x="'+(x+17)+'" y="'+(y+27)+'" width="10" height="17" rx="4" fill="#85593F"/>';
+  }
+  function tree(x,y,c){
+    return '<rect x="'+(x-3)+'" y="'+(y+8)+'" width="6" height="16" rx="3" fill="#85593F"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+c+'" stroke="'+W+'" stroke-width="2.5" paint-order="stroke"/>'+
+      '<circle cx="'+(x+4)+'" cy="'+(y-12)+'" r="10" fill="'+c+'" stroke="'+W+'" stroke-width="2.5" paint-order="stroke"/>';
+  }
+  var s='<rect width="880" height="200" fill="#F6F0E6"/>'+
+    '<path d="M0,96 Q90,54 190,82 T380,90 L380,200 L0,200Z" fill="#EDBF9F"/>'+
+    '<path d="M500,92 Q610,50 720,80 T880,74 L880,200 L500,200Z" fill="#AFC4EA"/>'+
+    '<path d="M0,128 Q12,116 30,116 L372,116 Q392,116 392,136 L392,200 L0,200Z" fill="#D9704E" stroke="'+W+'" stroke-width="3"/>'+
+    '<path d="M0,160 L392,160 L392,200 L0,200Z" fill="#BF573B"/>'+
+    '<path d="M488,136 Q488,116 508,116 L850,116 Q868,116 880,128 L880,200 L488,200Z" fill="#5F86C6" stroke="'+W+'" stroke-width="3"/>'+
+    '<path d="M488,160 L880,160 L880,200 L488,200Z" fill="#4B72B4"/>'+
+    '<rect x="392" y="150" width="96" height="50" fill="#5FC0BC"/>'+
+    '<path d="M398,170 q10,-5 20,0 t20,0 t20,0 t20,0 t20,0" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".55"/>'+
+    '<rect x="376" y="112" width="128" height="16" rx="8" fill="#EFDCC0" stroke="'+W+'" stroke-width="3" paint-order="stroke"/>'+
+    '<path d="M392,120 h12 M414,120 h12 M436,120 h12 M458,120 h12 M480,120 h10" stroke="#C2A47F" stroke-width="3" stroke-linecap="round"/>'+
+    house(70,68,"#FFF3E2","#D9533A")+house(170,74,"#FFF3E2","#D9533A")+tree(260,86,"#5FA65C")+tree(34,92,"#5FA65C")+
+    '<ellipse cx="320" cy="104" rx="20" ry="12" fill="#C23B2A" stroke="#D39A3E" stroke-width="4"/><ellipse cx="320" cy="98" rx="20" ry="7" fill="#F2C9A0" stroke="#D39A3E" stroke-width="3"/>'+
+    house(640,68,"#F4F7FB","#3C62B0")+house(748,74,"#F4F7FB","#3C62B0")+tree(560,86,"#3E9E8E")+tree(842,92,"#3E9E8E")+
+    '<path d="M592,108 q0,-30 14,-34 q14,4 14,34 z" fill="#D39A3E" stroke="'+W+'" stroke-width="3" paint-order="stroke"/><circle cx="606" cy="110" r="4" fill="#8A5A1E"/>'+
+    '<rect x="524" y="94" width="14" height="22" rx="7" fill="#25357F" stroke="'+W+'" stroke-width="2.5" paint-order="stroke"/><circle cx="531" cy="88" r="7" fill="#F4C29B" stroke="'+W+'" stroke-width="2.5" paint-order="stroke"/>'+
+    '<rect x="544" y="98" width="12" height="18" rx="6" fill="#3E6FD2" stroke="'+W+'" stroke-width="2.5" paint-order="stroke"/><circle cx="550" cy="93" r="6" fill="#F4C29B" stroke="'+W+'" stroke-width="2.5" paint-order="stroke"/>'+
+    '<path d="M420,176 h40 l-8,10 h-24z" fill="#9A6644" stroke="'+W+'" stroke-width="2.5" paint-order="stroke"/>'+
+    '<rect x="434" y="158" width="12" height="18" rx="6" fill="#DA3527"/><ellipse cx="440" cy="156" rx="11" ry="4" fill="#E8BD5A"/>'+
+    '<rect x="300" y="16" width="280" height="40" rx="20" fill="#FFFFFF" opacity=".92"/>'+
+    '<text x="440" y="43" text-anchor="middle" font-family="Libre Caslon Text" font-size="20" fill="#283040">The Canyon Between</text>';
+  return svg("Pastel Paper-Craft Diorama 粉彩紙藝立體模型示意：奶油色天空下的峽谷，左岸珊瑚色土地上有紅屋頂小屋、綠樹和紅色大鼓，右岸藍色土地上有藍屋頂小屋、青綠樹、銅鐘和兩個深藍小人，中間青綠色河流上有石橋和戴草帽撐船的人，所有物件圓角並帶白色紙張切口描邊，上方白色膠囊標題",s,defs);
+}
+function swDawn(){
+  var defs='<linearGradient id="dw-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF1F7A"/><stop offset=".55" stop-color="#FF0000"/><stop offset="1" stop-color="#A4004C"/></linearGradient>'+
+    '<linearGradient id="dw-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A0099"/><stop offset="1" stop-color="#2B0A8C"/></linearGradient>'+
+    '<linearGradient id="dw-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0024"/><stop offset="1" stop-color="#4A0099"/></linearGradient>'+
+    '<linearGradient id="dw-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE100"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>'+
+    '<linearGradient id="dw-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2F0"/><stop offset="1" stop-color="#FF0000"/></linearGradient>'+
+    '<linearGradient id="dw-back" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#00FFD4"/><stop offset=".68" stop-color="#47073B"/></linearGradient>'+
+    '<linearGradient id="dw-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE100"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FF2BD6"/></linearGradient>'+
+    '<pattern id="dw-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#FFFFFF" opacity=".45"/></pattern>'+
+    '<clipPath id="dw-up"><rect width="880" height="132"/></clipPath><clipPath id="dw-nightc"><path d="M700,0 L880,0 L880,200 L640,200Z"/></clipPath>';
+  var s='<rect width="880" height="132" fill="url(#dw-sky)"/><rect y="132" width="880" height="68" fill="url(#dw-sea)"/>'+
+    '<g clip-path="url(#dw-up)"><circle cx="390" cy="132" r="74" fill="url(#dw-sun)"/><circle cx="390" cy="132" r="74" fill="url(#dw-dots)"/></g>'+
+    '<ellipse cx="390" cy="150" rx="70" ry="12" fill="#FF7A00" opacity=".35"/>'+
+    '<g transform="rotate(-7 440 60)"><rect x="150" y="44" width="420" height="16" rx="3" fill="#FFFFFF" fill-opacity=".14" stroke="url(#dw-bar)" stroke-width="2"/><rect x="230" y="76" width="300" height="34" rx="4" fill="#FFFFFF" fill-opacity=".08" stroke="#FFC2F0" stroke-opacity=".5"/></g>'+
+    '<path d="M0,160 q40,-6 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" fill="none" stroke="#B9C4FF" stroke-opacity=".45" stroke-width="1.5"/>'+
+    '<path d="M0,178 q40,-5 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" fill="none" stroke="#B9C4FF" stroke-opacity=".3" stroke-width="1.5"/>'+
+    '<polygon points="160,168 174,140 174,168" fill="#FF1F7A"/><polygon points="176,168 176,146 190,168" fill="#FFE100"/>'+
+    '<polygon points="560,156 568,140 568,156" fill="#FF1F7A"/><polygon points="570,156 570,144 578,156" fill="#FFE100"/>'+
+    '<path d="M80,40 q6,-6 12,0 q6,-6 12,0 M120,60 q5,-5 10,0 q5,-5 10,0 M60,72 q4,-4 8,0 q4,-4 8,0" fill="none" stroke="#4A0099" stroke-width="2.2" stroke-linecap="round"/>'+
+    '<text x="396" y="154" text-anchor="middle" font-family="Inter" font-weight="900" font-size="64" fill="url(#dw-back)" transform="translate(6 -6)">DAWN</text>'+
+    '<text x="390" y="160" text-anchor="middle" font-family="Inter" font-weight="900" font-size="64" fill="url(#dw-front)" stroke="#FFE100" stroke-width="2.5" paint-order="stroke">DAWN</text>'+
+    '<g clip-path="url(#dw-nightc)"><rect width="880" height="132" fill="url(#dw-night)"/><rect y="132" width="880" height="68" fill="#2B0A8C"/>'+
+    '<g clip-path="url(#dw-up)"><circle cx="800" cy="132" r="48" fill="#FFFFFF"/><circle cx="800" cy="132" r="48" fill="none" stroke="#00FFD4" stroke-width="6"/><circle cx="786" cy="114" r="8" fill="#9FFCFF"/></g>'+
+    '<circle cx="720" cy="30" r="1.6" fill="#FFFFFF"/><circle cx="760" cy="56" r="1.2" fill="#FFFFFF"/><circle cx="850" cy="24" r="1.6" fill="#FFFFFF"/><circle cx="830" cy="70" r="1" fill="#FFFFFF"/><circle cx="700" cy="80" r="1.2" fill="#FFFFFF"/>'+
+    '<path d="M840,40 l-34,12" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>'+
+    '<path d="M640,170 q40,-5 80,0 t80,0 t80,0" fill="none" stroke="#7DFFF0" stroke-opacity=".6" stroke-width="1.5"/></g>'+
+    '<path d="M700,0 L640,200" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"/>';
+  return svg("Glass Synthwave Sunset Poster 玻璃合成波日落海報示意：桃紅到正紅的天空，橘黃半圓夕陽覆著白色點陣沉入紫色海面，斜跨畫面的半透明玻璃光條帶黃到桃紅的邊光，粗黑體 DAWN 標題前層粉到紅漸層加黃色描邊、後層青到深紫錯位，海上紅黃三角帆船與淡藍波紋，右側斜切出夜晚版：深靛夜空、白色月亮帶青色月緣、星星與流星",s,defs);
+}
+
 /* ---------- data ---------- */
 var STYLES=[
 {id:"clay-christmas",cat:"ai",festive:true,en:"3D Clay Christmas",zh:"3D 黏土聖誕",tags:["節慶","3D","clay"],
@@ -539,7 +608,25 @@ var STYLES=[
  swatch:swCubes,
  note:"3D 主體放中上，左下保留暗部給標題，文字對比才夠。參考 Karenya 2026-10-27 提供的截圖，原圖不放進公開 repo。",
  prompt:"Dark cinematic 3D render, top-down isometric view of a grid of dark matte metallic cubes on a black circuit-board floor with fine glowing traces, a single transparent glass cube in the center containing a glossy iridescent sphere glowing pink, violet and orange, strong red-orange rim light from the right and cool violet-blue edge light from the left, thin neon light only along the cube edges, light volumetric haze, high contrast, deep shadows, empty dark area at the lower left for headline text, premium Web3 tech hero image, 16:9",
- neg:"text, letters, logos, watermarks, people, cartoon, flat illustration, low contrast, washed-out colors, generic grid floor, lens flare overload, cluttered foreground"}
+ neg:"text, letters, logos, watermarks, people, cartoon, flat illustration, low contrast, washed-out colors, generic grid floor, lens flare overload, cluttered foreground"},
+{id:"paper-diorama",cat:"ai",en:"Pastel Paper-Craft Diorama",zh:"粉彩紙藝立體模型",tags:["3D","紙藝","低多邊形","解說動畫"],
+ use:"給一般人看的概念解說動畫、直式短片場景、寓言或故事插圖",
+ palette:["#F6F0E6","#D9704E","#5F86C6","#D9533A","#3C62B0","#5FC0BC","#25357F"],
+ fonts:[{n:"Libre Caslon Text",note:"標題（原片用 Adobe Caslon Pro）"},{n:"Nunito",css:"'Nunito';font-weight:800",note:"字幕與標籤（原片用 Museo Sans Rounded）"}],
+ motifs:["所有物件都倒圓角，低多邊形但不尖銳","白色紙張切口描邊，像立體書剪紙","每種物件各有材質：木紋、石斑、瓦片、布紋、銅鐘亮面、草編帽","粉彩底，但兩側色相拉開（暖珊瑚對冷藍），屋頂與樹的色差也拉開","有方向的柔光，陰影清楚","角色用深靛色衣服壓住焦點"],
+ swatch:swPaper,
+ note:"Karenya 2026-12-14 為概念解說動畫選定：先挑配色（粉彩繪本），再要質感，最後一輪原話「圓潤點 每個顏色間的對比多點 加上每個材質」。用 Blender 做的整支片都是這個風格。",
+ prompt:"Isometric 3D paper-craft diorama, two small villages on opposite sides of a narrow canyon with a teal river and a stone footbridge, warm coral ground and red-roofed cottages on the left, periwinkle blue ground and blue-roofed cottages on the right, all shapes rounded low-poly with soft bevels, crisp white paper cut edges outlining every object, distinct materials: visible wood grain, speckled stone, clay roof tiles, woven fabric, polished brass bell, straw hat, soft directional light from the upper left with clear soft shadows, cream sky, a few small figures in deep navy clothes, clean empty band at the top for captions, vertical 9:16, gentle storybook mood",
+ neg:"text, letters, logos, watermarks, garbled signs, thick black outlines, flat vector, photorealistic, gritty, dirty textures, muddy colors, washed-out overexposed lighting, glossy plastic toy look, sharp unbeveled edges, cluttered foreground, horror, low contrast between the two sides"},
+{id:"glass-synthwave",cat:"layout",en:"Glass Synthwave Sunset Poster",zh:"玻璃合成波日落海報",tags:["海報","合成波","玻璃","日夜動態"],
+ use:"活動或產品主視覺海報、landing page hero、日夜切換的動態主視覺",
+ palette:["#FF1F7A","#FF0000","#A4004C","#FF7A00","#FFE100","#4A0099","#00FFD4"],
+ fonts:[{n:"Inter",css:"'Inter';font-weight:900",note:"超粗標題，前後兩層錯位"},{n:"Martian Mono",note:"小字資訊"}],
+ motifs:["半圓夕陽被水平線切開，上面覆白色點陣","斜跨畫面的半透明玻璃光條，邊緣有折射色散","粗黑體標題：前層粉到紅漸層加黃色描邊，後層青到深紫往後錯位","紫色海面的玻璃波浪條與淡藍波紋線","紅黃兩色三角帆船、小鳥群","夜晚版：標題換字、夕陽變白色月亮帶青色月緣、鳥群變星座、流星"],
+ swatch:swDawn,
+ note:"Karenya 自己在 Figma 畫的原創海報，再做成 three.js 日夜循環動畫。夜晚版她的要求：文字改冷色調、配色要像她原本那樣新穎且對比強、太空人要融入畫面風格，不用太細節。",
+ prompt:"Retro synthwave sunset poster, a huge half sun in orange and yellow sinking into a violet glassy sea at the horizon, a fine white halftone dot grid over the sun, translucent frosted glass bars slanting across a hot pink to red sky with chromatic dispersion along their edges, a small flock of birds, two tiny triangular sailboats in pink and yellow, wavy glass strips and thin light-blue wave lines on the sea, soft bokeh, an empty band at the lower center reserved for a large bold title, crisp graphic shapes, high contrast, 16:10",
+ neg:"text, letters, logos, watermarks, garbled typography, photorealistic beach, palm trees, chrome perspective grid floor, VHS scanlines, glitch overload, muddy colors, low contrast, people, realistic clouds"}
 ];
 
 /* ---------- render ---------- */

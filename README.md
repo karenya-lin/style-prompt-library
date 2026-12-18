@@ -11,9 +11,9 @@ UI/UX 設計用的視覺風格與 AI 生圖提示詞庫：每種風格附色票�
 
 ## 收錄風格
 
-AI 生圖插畫：3D Clay Christmas、European 2D Animation、Ligne Claire、Risograph、Gouache Picture Book
+AI 生圖插畫：3D Clay Christmas、European 2D Animation、Ligne Claire、Risograph、Gouache Picture Book、Pastel Paper-Craft Diorama
 
-版面風格：Pop Art Comic、Swiss Style、Esports Character Select、Memphis Milano × Figma Flat、Alpine Christmas + French Folk Ribbon、Photo + Brand Veil + 3D Cards、Dark Neon Cube Field Hero
+版面風格：Pop Art Comic、Swiss Style、Esports Character Select、Memphis Milano × Figma Flat、Alpine Christmas + French Folk Ribbon、Photo + Brand Veil + 3D Cards、Dark Neon Cube Field Hero、Glass Synthwave Sunset Poster
 
 裝置展示：Frosted Glass Phone on Architectural Plinths
 
